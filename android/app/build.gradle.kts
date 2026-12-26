@@ -18,7 +18,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.hod.chatich"
+        applicationId = "com.tbishop9.chatich"
         minSdk = 30
         targetSdk = 36
         versionCode = 9
@@ -34,6 +34,7 @@ android {
     }
     buildTypes {
         release {
+            versionNameSuffix = providers.gradleProperty("chatich.versionSuffix").orNull
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
