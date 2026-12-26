@@ -30,6 +30,10 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Run unit tests
+        working-directory: android
+        run: ./gradlew --no-daemon testReleaseUnitTest
+
       - name: Build unsigned APK
         working-directory: android
         run: ./gradlew --no-daemon assembleRelease -Pchatich.versionSuffix=-fork.${{ github.run_number }}
