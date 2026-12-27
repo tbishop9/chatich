@@ -61,6 +61,21 @@ class Prefs(context: Context) {
         get() = p.getBoolean("battery_asked", false)
         set(v) = p.edit().putBoolean("battery_asked", v).apply()
 
+    /** Keep all chats on the phone too, to read them without the server. */
+    var keepOffline: Boolean
+        get() = p.getBoolean("keep_offline", true)
+        set(v) = p.edit().putBoolean("keep_offline", v).apply()
+
+    /** The backup that the chats on the phone are complete for. */
+    var offlineVersion: Long
+        get() = p.getLong("offline_version", 0)
+        set(v) = p.edit().putLong("offline_version", v).apply()
+
+    /** When the server turned out too old to send the copy. */
+    var offlineTooOld: Long
+        get() = p.getLong("offline_too_old", 0)
+        set(v) = p.edit().putLong("offline_too_old", v).apply()
+
     /** Path -> hash of what was sent from the contact list, which has no file dates to compare. */
     var sentContacts: Map<String, String>
         get() = p.getStringSet("sent_contacts", emptySet())!!
